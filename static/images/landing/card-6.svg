@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
+  <rect width="400" height="280" rx="8" fill="#1a1a1a"/>
+  <rect x="0" y="0" width="120" height="280" rx="8" fill="#141414"/>
+  <rect x="0" y="0" width="400" height="36" rx="8" fill="#252525"/>
+  <circle cx="16" cy="18" r="5" fill="#ff5f57"/>
+  <circle cx="32" cy="18" r="5" fill="#febc2e"/>
+  <circle cx="48" cy="18" r="5" fill="#28c840"/>
+  <text x="12" y="60" fill="#888" font-family="system-ui,sans-serif" font-size="9" font-weight="bold">FOLDERS</text>
+  <text x="12" y="80" fill="#d4d4d4" font-family="system-ui,sans-serif" font-size="10">📁 Work</text>
+  <text x="12" y="98" fill="#d4d4d4" font-family="system-ui,sans-serif" font-size="10">📁 Personal</text>
+  <text x="12" y="116" fill="#d4d4d4" font-family="system-ui,sans-serif" font-size="10">📁 Projects</text>
+  <text x="12" y="144" fill="#888" font-family="system-ui,sans-serif" font-size="9" font-weight="bold">NOTES</text>
+  <rect x="8" y="150" width="104" height="20" rx="4" fill="#2a2a2a"/>
+  <text x="12" y="164" fill="#fff" font-family="system-ui,sans-serif" font-size="10">ideas.md</text>
+  <text x="12" y="186" fill="#a3a3a3" font-family="system-ui,sans-serif" font-size="10">todo.md</text>
+  <text x="12" y="204" fill="#a3a3a3" font-family="system-ui,sans-serif" font-size="10">recipes.md</text>
+  <text x="12" y="222" fill="#a3a3a3" font-family="system-ui,sans-serif" font-size="10">bookmarks.md</text>
+  <text x="140" y="64" fill="#c4b5fd" font-family="ui-monospace,monospace" font-size="14" font-weight="bold"># Ideas</text>
+  <text x="140" y="90" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">Build a notes app that</text>
+  <text x="140" y="112" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">just works. No bloat,</text>
+  <text x="140" y="134" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">no config, just writing.</text>
+  <text x="140" y="164" fill="#a3a3a3" font-family="ui-monospace,monospace" font-size="12">## Principles</text>
+  <text x="140" y="188" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">- Keep it simple</text>
+  <text x="140" y="210" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">- Markdown native</text>
+  <text x="140" y="232" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">- Fast and minimal</text>
+  <text x="140" y="254" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">- Your words, untouched</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
+  <rect width="400" height="280" rx="8" fill="#1a1a1a"/>
+  <rect x="0" y="0" width="400" height="36" rx="8" fill="#252525"/>
+  <circle cx="16" cy="18" r="5" fill="#ff5f57"/>
+  <circle cx="32" cy="18" r="5" fill="#febc2e"/>
+  <circle cx="48" cy="18" r="5" fill="#28c840"/>
+  <text x="200" y="22" text-anchor="middle" fill="#888" font-family="system-ui,sans-serif" font-size="11">meeting-notes.md</text>
+  <text x="20" y="64" fill="#c4b5fd" font-family="ui-monospace,monospace" font-size="14" font-weight="bold"># Meeting Notes</text>
+  <text x="20" y="90" fill="#a3a3a3" font-family="ui-monospace,monospace" font-size="12">## Action Items</text>
+  <text x="20" y="114" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">- Review the API design</text>
+  <text x="20" y="136" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">- Update documentation</text>
+  <text x="20" y="158" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">- Ship v2.0 by Friday</text>
+  <text x="20" y="188" fill="#a3a3a3" font-family="ui-monospace,monospace" font-size="12">## Decisions</text>
+  <text x="20" y="212" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">We agreed to use **markdown**</text>
+  <text x="20" y="234" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">as the primary format for</text>
+  <text x="20" y="256" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">all internal docs.</text>
+</svg>

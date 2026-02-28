@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
+  <rect width="400" height="280" rx="8" fill="#1a1a1a"/>
+  <rect x="0" y="0" width="400" height="36" rx="8" fill="#252525"/>
+  <circle cx="16" cy="18" r="5" fill="#ff5f57"/>
+  <circle cx="32" cy="18" r="5" fill="#febc2e"/>
+  <circle cx="48" cy="18" r="5" fill="#28c840"/>
+  <text x="200" y="22" text-anchor="middle" fill="#888" font-family="system-ui,sans-serif" font-size="11">api-notes.md</text>
+  <text x="20" y="64" fill="#c4b5fd" font-family="ui-monospace,monospace" font-size="14" font-weight="bold"># API Design</text>
+  <text x="20" y="90" fill="#a3a3a3" font-family="ui-monospace,monospace" font-size="12">## Endpoints</text>
+  <text x="20" y="114" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="12">GET  /api/notes</text>
+  <text x="20" y="136" fill="#60a5fa" font-family="ui-monospace,monospace" font-size="12">POST /api/notes</text>
+  <text x="20" y="158" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="12">PUT  /api/notes/:id</text>
+  <text x="20" y="180" fill="#f87171" font-family="ui-monospace,monospace" font-size="12">DEL  /api/notes/:id</text>
+  <text x="20" y="210" fill="#a3a3a3" font-family="ui-monospace,monospace" font-size="12">## Auth</text>
+  <text x="20" y="234" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">All endpoints require a</text>
+  <text x="20" y="256" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">valid [Bearer token](link)</text>
+</svg>

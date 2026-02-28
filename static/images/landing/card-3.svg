@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
+  <rect width="400" height="280" rx="8" fill="#1a1a1a"/>
+  <rect x="0" y="0" width="400" height="36" rx="8" fill="#252525"/>
+  <circle cx="16" cy="18" r="5" fill="#ff5f57"/>
+  <circle cx="32" cy="18" r="5" fill="#febc2e"/>
+  <circle cx="48" cy="18" r="5" fill="#28c840"/>
+  <text x="200" y="22" text-anchor="middle" fill="#888" font-family="system-ui,sans-serif" font-size="11">journal.md</text>
+  <text x="20" y="64" fill="#c4b5fd" font-family="ui-monospace,monospace" font-size="14" font-weight="bold"># Daily Journal</text>
+  <text x="20" y="90" fill="#a3a3a3" font-family="ui-monospace,monospace" font-size="12">## Feb 20, 2026</text>
+  <text x="20" y="114" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">Today was productive.</text>
+  <text x="20" y="136" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">Finished the landing page</text>
+  <text x="20" y="158" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">and started on the editor.</text>
+  <rect x="16" y="172" width="4" height="48" rx="2" fill="#525252"/>
+  <text x="28" y="190" fill="#a3a3a3" font-family="ui-monospace,monospace" font-size="12" font-style="italic">"Simplicity is the</text>
+  <text x="28" y="210" fill="#a3a3a3" font-family="ui-monospace,monospace" font-size="12" font-style="italic">ultimate sophistication."</text>
+  <text x="20" y="244" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">Keeping things minimal</text>
+  <text x="20" y="266" fill="#d4d4d4" font-family="ui-monospace,monospace" font-size="12">is the way to go.</text>
+</svg>
