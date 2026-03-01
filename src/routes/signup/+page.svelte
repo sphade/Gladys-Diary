@@ -26,7 +26,7 @@
 			return;
 		}
 
-		await goto('/');
+		await goto('/app');
 	}
 </script>
 

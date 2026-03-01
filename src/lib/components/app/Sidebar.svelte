@@ -1,19 +1,21 @@
 <script lang="ts">
 	import type { Note, Folder } from './types';
+	import { authClient } from '$lib/auth-client';
+	import { goto } from '$app/navigation';
 
 	interface Props {
 		folders: Folder[];
 		notes: Note[];
-		activeNoteId: number | null;
-		onSelectNote: (id: number) => void;
+		activeNoteId: string | null;
+		onSelectNote: (id: string) => void;
 		onNewNote: () => void;
 		onNewFolder: (name: string) => void;
 		onClose: () => void;
-		onRenameNote: (id: number, name: string) => void;
-		onRenameFolder: (id: number, name: string) => void;
-		onMoveNote: (noteId: number, folderId: number | null) => void;
-		onDeleteNote: (id: number) => void;
-		onDeleteFolder: (id: number) => void;
+		onRenameNote: (id: string, name: string) => void;
+		onRenameFolder: (id: string, name: string) => void;
+		onMoveNote: (noteId: string, folderId: string | null) => void;
+		onDeleteNote: (id: string) => void;
+		onDeleteFolder: (id: string) => void;
 	}
 
 	let {
@@ -22,14 +24,14 @@
 	}: Props = $props();
 
 	let search = $state('');
-	let expandedFolders = $state<Set<number>>(new Set([1]));
+	let expandedFolders = $state<Set<string>>(new Set());
 	let creatingFolder = $state(false);
 	let newFolderName = $state('');
-	let renamingNoteId = $state<number | null>(null);
-	let renamingFolderId = $state<number | null>(null);
+	let renamingNoteId = $state<string | null>(null);
+	let renamingFolderId = $state<string | null>(null);
 	let renameValue = $state('');
-	let dragNoteId = $state<number | null>(null);
-	let dropTarget = $state<number | null | 'root'>(null);
+	let dragNoteId = $state<string | null>(null);
+	let dropTarget = $state<string | null | 'root'>(null);
 	let newFolderInput: HTMLInputElement | undefined = $state();
 	let renameInput: HTMLInputElement | undefined = $state();
 
@@ -39,13 +41,13 @@
 			: notes
 	);
 
-	function toggleFolder(id: number): void {
+	function toggleFolder(id: string): void {
 		const next = new Set(expandedFolders);
 		if (next.has(id)) next.delete(id); else next.add(id);
 		expandedFolders = next;
 	}
 
-	function notesInFolder(fid: number | null): Note[] { return filteredNotes.filter((n) => n.folderId === fid); }
+	function notesInFolder(fid: string | null): Note[] { return filteredNotes.filter((n) => n.folderId === fid); }
 
 	function formatDate(d: Date): string {
 		const now = new Date();
@@ -58,15 +60,15 @@
 
 	function startCreatingFolder(): void { creatingFolder = true; newFolderName = ''; setTimeout(() => newFolderInput?.focus(), 0); }
 	function submitNewFolder(): void { const n = newFolderName.trim(); if (n) onNewFolder(n); creatingFolder = false; newFolderName = ''; }
-	function startRenameNote(id: number, t: string): void { renamingNoteId = id; renameValue = t; setTimeout(() => renameInput?.select(), 0); }
-	function startRenameFolder(id: number, n: string): void { renamingFolderId = id; renameValue = n; setTimeout(() => renameInput?.select(), 0); }
+	function startRenameNote(id: string, t: string): void { renamingNoteId = id; renameValue = t; setTimeout(() => renameInput?.select(), 0); }
+	function startRenameFolder(id: string, n: string): void { renamingFolderId = id; renameValue = n; setTimeout(() => renameInput?.select(), 0); }
 	function submitRename(): void {
 		const v = renameValue.trim();
 		if (renamingNoteId !== null && v) onRenameNote(renamingNoteId, v);
 		if (renamingFolderId !== null && v) onRenameFolder(renamingFolderId, v);
 		renamingNoteId = null; renamingFolderId = null; renameValue = '';
 	}
-	function dragStart(e: DragEvent, id: number): void {
+	function dragStart(e: DragEvent, id: string): void {
 		dragNoteId = id;
 		e.dataTransfer?.setData('text/plain', String(id));
 
@@ -81,10 +83,21 @@
 			requestAnimationFrame(() => ghost.remove());
 		}
 	}
-	function dragOver(e: DragEvent, fid: number | null): void { if (dragNoteId === null) return; e.preventDefault(); dropTarget = fid ?? 'root'; }
+	function dragOver(e: DragEvent, fid: string | null): void { if (dragNoteId === null) return; e.preventDefault(); dropTarget = fid ?? 'root'; }
 	function dragLeave(): void { dropTarget = null; }
-	function drop(e: DragEvent, fid: number | null): void { e.preventDefault(); if (dragNoteId !== null) onMoveNote(dragNoteId, fid); dragNoteId = null; dropTarget = null; }
+	function drop(e: DragEvent, fid: string | null): void { e.preventDefault(); if (dragNoteId !== null) onMoveNote(dragNoteId, fid); dragNoteId = null; dropTarget = null; }
 	function dragEnd(): void { dragNoteId = null; dropTarget = null; }
+
+	let loggingOut = $state(false);
+	async function logout(): Promise<void> {
+		loggingOut = true;
+		try {
+			await authClient.signOut();
+			await goto('/login');
+		} finally {
+			loggingOut = false;
+		}
+	}
 </script>
 
 {#snippet noteItem(n: Note)}
@@ -203,11 +216,13 @@
 							<svg class="h-3 w-3 shrink-0 transition-transform sidebar-chevron {expandedFolders.has(f.id) ? 'rotate-90' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
 							<svg class="h-[18px] w-[18px] shrink-0 sidebar-folder-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" /></svg>
 							<span class="sidebar-folder-text flex-1 truncate text-[13px]">{f.name}</span>
+							{#if !f.isSpecial}
 							<button type="button" onclick={(e) => { e.stopPropagation(); onDeleteFolder(f.id); }}
 								class="sidebar-delete shrink-0 rounded p-0.5 opacity-0 transition-opacity group-hover:opacity-100"
 								aria-label="Delete folder">
 								<svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
 							</button>
+							{/if}
 						</div>
 					{/if}
 				</div>
@@ -221,6 +236,18 @@
 			</div>
 		{/each}
 	</nav>
+
+	<!-- Logout -->
+	<div class="sidebar-logout-area px-2 pb-3 pt-1">
+		<button type="button" onclick={logout} disabled={loggingOut}
+			class="sidebar-logout flex w-full items-center gap-2 rounded-md px-2 py-[5px] text-[13px] transition-colors"
+			aria-label="Log out">
+			<svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3-3l3-3m0 0l-3-3m3 3H9" />
+			</svg>
+			<span>{loggingOut ? 'Logging out…' : 'Log out'}</span>
+		</button>
+	</div>
 </aside>
 
 <style>
@@ -289,4 +316,10 @@
 
 	/* Drop target */
 	.sidebar-drop-active { background: #28231a; border-radius: 6px; }
+
+	/* Logout */
+	.sidebar-logout-area { border-top: 1px solid #2a2520; }
+	.sidebar-logout { color: #7a7060; }
+	.sidebar-logout:hover { background: #252118; color: #d4b978; }
+	.sidebar-logout:disabled { opacity: 0.5; cursor: not-allowed; }
 </style>

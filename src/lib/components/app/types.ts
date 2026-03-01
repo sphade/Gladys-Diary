@@ -1,14 +1,16 @@
 export interface Note {
-	id: number;
-	folderId: number | null;
+	id: string;
+	folderId: string | null;
 	title: string;
 	content: string;
+	isPublic: boolean;
 	createdAt: Date;
 	updatedAt: Date;
 }
 
 export interface Folder {
-	id: number;
+	id: string;
 	name: string;
-	parentId: number | null;
+	parentId: string | null;
+	isSpecial: boolean;
 }

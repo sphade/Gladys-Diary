@@ -21,7 +21,7 @@
 
 	let editorElement: HTMLDivElement | undefined = $state();
 	let editor: Editor | null = $state(null);
-	let currentNoteId: number | undefined = $state();
+	let currentNoteId: string | undefined = $state();
 	let slashMenuOpen = $state(false);
 	let slashMenuPos = $state({ x: 0, y: 0 });
 

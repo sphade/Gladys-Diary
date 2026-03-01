@@ -10,7 +10,7 @@
 	}: {
 		open: boolean;
 		notes: Note[];
-		onSelect: (noteId: number) => void;
+		onSelect: (noteId: string) => void;
 		onClose: () => void;
 	} = $props();
 
