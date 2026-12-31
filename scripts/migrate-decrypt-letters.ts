@@ -82,7 +82,7 @@ async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>): Promi
 	);
 }
 
-async function decrypt(ciphertext: string, iv: string, key: CryptoKey): Promise<string> {
+async function decryptRaw(ciphertext: string, iv: string, key: CryptoKey): Promise<string> {
 	const ciphertextBytes = base64ToBytes(ciphertext);
 	const ivBytes = base64ToBytes(iv);
 
@@ -95,13 +95,56 @@ async function decrypt(ciphertext: string, iv: string, key: CryptoKey): Promise<
 	return new TextDecoder().decode(plainBuffer);
 }
 
+/**
+ * Check if a string looks like base64-encoded ciphertext.
+ * Must be at least 16 chars (AES-GCM has 16-byte auth tag minimum)
+ * and contain only valid base64 characters.
+ */
+function looksLikeBase64(s: string): boolean {
+	return s.length >= 16 && /^[A-Za-z0-9+/\-_]+=*$/.test(s);
+}
+
+/**
+ * Decrypt content that may have HTML tags wrapping base64 ciphertext.
+ * The original encryption only encrypted some text nodes — others may
+ * already be plaintext. We detect which nodes are base64 ciphertext
+ * and only decrypt those, leaving plaintext nodes untouched.
+ */
+async function decryptContent(content: string, iv: string, key: CryptoKey): Promise<string> {
+	// If it's clean base64 (no HTML), decrypt directly
+	if (!content.includes('<')) {
+		return decryptRaw(content, iv, key);
+	}
+
+	// Split on HTML tags, attempt decryption only on base64-looking text nodes
+	const parts = content.split(/(<[^>]+>)/);
+	const decrypted: string[] = [];
+
+	for (const part of parts) {
+		if (part.startsWith('<')) {
+			decrypted.push(part);
+		} else if (part.trim().length > 0 && looksLikeBase64(part.trim())) {
+			// Looks like ciphertext — try to decrypt, fall back to original if it fails
+			try {
+				decrypted.push(await decryptRaw(part, iv, key));
+			} catch {
+				decrypted.push(part);
+			}
+		} else {
+			decrypted.push(part);
+		}
+	}
+
+	return decrypted.join('');
+}
+
 async function verifyKey(
 	key: CryptoKey,
 	keyCheck: string,
 	keyCheckIv: string
 ): Promise<boolean> {
 	try {
-		await decrypt(keyCheck, keyCheckIv, key);
+		await decryptRaw(keyCheck, keyCheckIv, key);
 		return true;
 	} catch {
 		return false;
@@ -186,14 +229,26 @@ try {
 
 	console.log(`Found ${letters.length} encrypted letter(s). Decrypting...`);
 
+	// DEBUG: inspect first letter's data format
+	const sample = letters[0];
+	console.log('\n── DEBUG: Sample letter data ──');
+	console.log(`  IV (first 40 chars):       "${sample.iv.slice(0, 40)}"`);
+	console.log(`  IV length:                 ${sample.iv.length}`);
+	console.log(`  Title IV (first 40 chars): "${sample.title_iv.slice(0, 40)}"`);
+	console.log(`  Title (first 80 chars):    "${sample.title.slice(0, 80)}"`);
+	console.log(`  Content (first 80 chars):  "${sample.content.slice(0, 80)}"`);
+	console.log(`  Has commas in content:     ${sample.content.includes(',')}`);
+	console.log(`  Has spaces in content:     ${sample.content.includes(' ')}`);
+	console.log(`  Has newlines in content:   ${sample.content.includes('\n')}`);
+
 	// 6. Decrypt each letter
 	let successful = 0;
 	let failed = 0;
 
 	for (const letter of letters) {
 		try {
-			const plainTitle = await decrypt(letter.title, letter.title_iv, key);
-			const plainContent = await decrypt(letter.content, letter.iv, key);
+			const plainTitle = await decryptRaw(letter.title, letter.title_iv, key);
+			const plainContent = await decryptContent(letter.content, letter.iv, key);
 
 			await db.execute(sql`
 				UPDATE letter

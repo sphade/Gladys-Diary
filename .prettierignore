@@ -6,5 +6,6 @@ bun.lock
 bun.lockb
 
 # Miscellaneous
-/static/
-/drizzle/
+packages/web/static/
+packages/web/.svelte-kit/
+packages/api/.wrangler/
